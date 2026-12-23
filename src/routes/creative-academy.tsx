@@ -33,7 +33,9 @@ const DESCRIPTION =
   "Join the C Imperium Creative Academy 2027 cohort in Jos, Nigeria: a 12-month design, print and branding programme — six months of structured training plus a six-month internship. Only 3 admission slots. Apply now.";
 
 export const Route = createFileRoute("/creative-academy")({
-  headers: () => ({ "Cache-Control": "public, max-age=0, s-maxage=60, stale-while-revalidate=300" }),
+  headers: () => ({
+    "Cache-Control": "public, max-age=0, s-maxage=60, stale-while-revalidate=300",
+  }),
   head: () =>
     seoHead({
       title: fitTitle("Creative Academy — 2027 Cohort"),
@@ -177,11 +179,15 @@ function CreativeAcademyPage() {
         />
         <div
           className="pointer-events-none absolute -top-40 right-0 -z-10 h-[520px] w-[520px] rounded-full blur-3xl"
-          style={{ background: "radial-gradient(circle, oklch(0.85 0.18 95 / 0.16) 0%, transparent 65%)" }}
+          style={{
+            background: "radial-gradient(circle, oklch(0.85 0.18 95 / 0.16) 0%, transparent 65%)",
+          }}
         />
         <div
           className="pointer-events-none absolute bottom-0 left-0 -z-10 h-[360px] w-[360px] rounded-full blur-3xl"
-          style={{ background: "radial-gradient(circle, oklch(0.85 0.18 95 / 0.08) 0%, transparent 70%)" }}
+          style={{
+            background: "radial-gradient(circle, oklch(0.85 0.18 95 / 0.08) 0%, transparent 70%)",
+          }}
         />
 
         <div className="mx-auto grid max-w-7xl gap-12 px-6 pb-20 pt-16 md:px-16 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:pb-28 lg:pt-24">
@@ -210,9 +216,9 @@ function CreativeAcademyPage() {
             </p>
 
             <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              A practical 12-month skills programme that combines six months of structured training with six
-              months of compulsory internship — preparing you to work as a creative professional in design,
-              print production and branding.
+              A practical 12-month skills programme that combines six months of structured training
+              with six months of compulsory internship — preparing you to work as a creative
+              professional in design, print production and branding.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
@@ -259,10 +265,15 @@ function CreativeAcademyPage() {
                 <dt className="flex items-center gap-2 text-muted-foreground">
                   <MapPin className="h-4 w-4 text-imperium" /> Location
                 </dt>
-                <dd className="text-right font-medium text-foreground">C Imperium, Jos, Plateau State</dd>
+                <dd className="text-right font-medium text-foreground">
+                  C Imperium, Jos, Plateau State
+                </dd>
               </div>
             </dl>
-            <a href="#apply" className="btn-cta mt-6 flex h-12 w-full items-center justify-center gap-2">
+            <a
+              href="#apply"
+              className="btn-cta mt-6 flex h-12 w-full items-center justify-center gap-2"
+            >
               Apply now <ArrowRight className="h-4 w-4" />
             </a>
             <p className="mt-3 text-center text-[11px] leading-relaxed text-muted-foreground">
@@ -286,17 +297,18 @@ function CreativeAcademyPage() {
           </div>
           <div className="space-y-5 text-sm leading-relaxed text-muted-foreground sm:text-base">
             <p>
-              The C Imperium Creative Academy is a practical skills development initiative designed to equip
-              aspiring creatives with foundational knowledge and hands-on experience in graphic design, print
-              production and branding.
+              The C Imperium Creative Academy is a practical skills development initiative designed
+              to equip aspiring creatives with foundational knowledge and hands-on experience in
+              graphic design, print production and branding.
             </p>
             <p>
-              Our 12-month programme combines six months of structured training with six months of compulsory
-              internship, preparing participants to apply their skills in a professional creative environment.
+              Our 12-month programme combines six months of structured training with six months of
+              compulsory internship, preparing participants to apply their skills in a professional
+              creative environment.
             </p>
             <p className="text-foreground">
-              Our goal is to develop creative professionals who understand not just design, but how to create
-              value through design, print and branding.
+              Our goal is to develop creative professionals who understand not just design, but how
+              to create value through design, print and branding.
             </p>
           </div>
         </div>
@@ -317,11 +329,16 @@ function CreativeAcademyPage() {
                 className="rounded-lg border border-border/60 bg-card p-6 transition-colors hover:border-imperium/60 md:p-7"
               >
                 <m.icon className="h-7 w-7 text-imperium" />
-                <h3 className="mt-4 font-mono text-xs uppercase tracking-[0.22em] text-foreground">{m.title}</h3>
+                <h3 className="mt-4 font-mono text-xs uppercase tracking-[0.22em] text-foreground">
+                  {m.title}
+                </h3>
                 <div className="mt-4 h-px w-12 bg-imperium/60" />
                 <ul className="mt-4 space-y-3">
                   {m.points.map((p) => (
-                    <li key={p} className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground">
+                    <li
+                      key={p}
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground"
+                    >
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-imperium" />
                       {p}
                     </li>
@@ -358,13 +375,17 @@ function CreativeAcademyPage() {
             <div
               key={phase.n}
               className={`relative rounded-lg border p-6 md:p-8 ${
-                phase.n === "01" ? "border-imperium/60 bg-imperium/[0.04]" : "border-border/60 bg-card"
+                phase.n === "01"
+                  ? "border-imperium/60 bg-imperium/[0.04]"
+                  : "border-border/60 bg-card"
               }`}
             >
               <div className="flex items-center gap-4">
                 <span
                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-mono text-sm font-bold ${
-                    phase.n === "01" ? "bg-imperium text-charleston" : "border border-imperium text-imperium"
+                    phase.n === "01"
+                      ? "bg-imperium text-charleston"
+                      : "border border-imperium text-imperium"
                   }`}
                 >
                   {phase.n}
@@ -383,7 +404,10 @@ function CreativeAcademyPage() {
               {phase.points.length > 0 && (
                 <ul className="mt-4 space-y-3">
                   {phase.points.map((p) => (
-                    <li key={p} className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground">
+                    <li
+                      key={p}
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground"
+                    >
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-imperium" />
                       {p}
                     </li>
@@ -394,7 +418,8 @@ function CreativeAcademyPage() {
               {phase.n === "01" && (
                 <p className="mt-6 flex items-start gap-2.5 border-l-2 border-imperium bg-imperium/5 px-4 py-3 text-xs leading-relaxed text-muted-foreground">
                   <Compass className="mt-0.5 h-4 w-4 shrink-0 text-imperium" />
-                  Every phase ends with practical assignments, so you graduate with work — not just notes.
+                  Every phase ends with practical assignments, so you graduate with work — not just
+                  notes.
                 </p>
               )}
 
@@ -402,9 +427,9 @@ function CreativeAcademyPage() {
                 <p className="mt-6 flex items-start gap-2.5 border-l-2 border-imperium bg-imperium/5 px-4 py-3 text-xs leading-relaxed text-muted-foreground">
                   <Cpu className="mt-0.5 h-4 w-4 shrink-0 text-imperium" />
                   <span>
-                    <strong className="text-foreground">Internship Opportunity:</strong> Participants may earn
-                    stipends based on performance, assigned responsibilities and available opportunities.
-                    Stipends are not guaranteed.
+                    <strong className="text-foreground">Internship Opportunity:</strong>{" "}
+                    Participants may earn stipends based on performance, assigned responsibilities
+                    and available opportunities. Stipends are not guaranteed.
                   </span>
                 </p>
               )}
@@ -415,17 +440,19 @@ function CreativeAcademyPage() {
         {/* Who can apply */}
         <div className="mt-16 grid gap-6 rounded-lg border border-border/60 bg-card p-6 md:grid-cols-[1fr_1.4fr] md:p-8">
           <div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-imperium">Who can apply?</span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-imperium">
+              Who can apply?
+            </span>
             <h3 className="mt-3 font-display text-2xl">Beginners welcome.</h3>
           </div>
           <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
             <p>
-              The programme is open to beginners and aspiring creatives. No previous design experience is
-              required.
+              The programme is open to beginners and aspiring creatives. No previous design
+              experience is required.
             </p>
             <p>
-              Applicants must demonstrate a willingness to learn, discipline, creativity and commitment to the
-              full 12-month programme.
+              Applicants must demonstrate a willingness to learn, discipline, creativity and
+              commitment to the full 12-month programme.
             </p>
           </div>
         </div>
@@ -434,7 +461,9 @@ function CreativeAcademyPage() {
       {/* ---------------- Requirements ---------------- */}
       <section id="requirements" className="border-y border-border/40 bg-card/30 scroll-mt-24">
         <div className="mx-auto max-w-7xl px-6 py-20 md:px-16">
-          <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-imperium">Requirements</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-imperium">
+            Requirements
+          </span>
           <h2 className="mt-3 font-display text-3xl md:text-5xl">What you need to come with.</h2>
 
           <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -446,11 +475,16 @@ function CreativeAcademyPage() {
                   </span>
                   <r.icon className="h-5 w-5 text-imperium" />
                 </div>
-                <h3 className="mt-4 font-mono text-xs uppercase tracking-[0.22em] text-foreground">{r.title}</h3>
+                <h3 className="mt-4 font-mono text-xs uppercase tracking-[0.22em] text-foreground">
+                  {r.title}
+                </h3>
                 {r.intro && <p className="mt-3 text-sm text-muted-foreground">{r.intro}</p>}
                 <ul className="mt-4 space-y-2.5">
                   {r.points.map((p) => (
-                    <li key={p} className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground">
+                    <li
+                      key={p}
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground"
+                    >
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-imperium" />
                       {p}
                     </li>
@@ -463,7 +497,10 @@ function CreativeAcademyPage() {
       </section>
 
       {/* ---------------- Investment ---------------- */}
-      <section id="investment" className="mx-auto max-w-4xl scroll-mt-24 px-6 py-20 text-center md:px-16">
+      <section
+        id="investment"
+        className="mx-auto max-w-4xl scroll-mt-24 px-6 py-20 text-center md:px-16"
+      >
         <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-imperium">
           Programme investment
         </span>
@@ -472,12 +509,13 @@ function CreativeAcademyPage() {
         <div className="mt-10 rounded-lg border border-imperium/40 bg-card p-8 md:p-12">
           <p className="font-display text-6xl text-imperium md:text-7xl">₦150,000</p>
           <p className="mt-3 text-sm text-muted-foreground">
-            Standard fee <span className="line-through">₦200,000</span> — discounted for the 2027 cohort.
+            Standard fee <span className="line-through">₦200,000</span> — discounted for the 2027
+            cohort.
           </p>
           <div className="mx-auto mt-6 h-px w-24 bg-imperium" />
           <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-muted-foreground">
-            This covers the six-month structured training programme, including practical sessions, assignments
-            and studio access. The six-month internship follows at no extra cost.
+            This covers the six-month structured training programme, including practical sessions,
+            assignments and studio access. The six-month internship follows at no extra cost.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -505,7 +543,8 @@ function CreativeAcademyPage() {
             </span>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
               Participants who successfully complete both phases and meet the programme's assessment
-              requirements will receive a <span className="text-foreground">Certificate of Completion from C Imperium</span>,
+              requirements will receive a{" "}
+              <span className="text-foreground">Certificate of Completion from C Imperium</span>,
               alongside practical project experience and a portfolio of their work.
             </p>
           </div>
@@ -522,9 +561,9 @@ function CreativeAcademyPage() {
             Applications are now open for the <span className="text-imperium">2027 cohort.</span>
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            We are admitting only <span className="text-foreground">THREE (3) PARTICIPANTS</span> to ensure
-            focused learning, mentorship and practical exposure. If you're passionate about creativity and ready
-            to develop valuable skills, we invite you to apply.
+            We are admitting only <span className="text-foreground">THREE (3) PARTICIPANTS</span> to
+            ensure focused learning, mentorship and practical exposure. If you're passionate about
+            creativity and ready to develop valuable skills, we invite you to apply.
           </p>
           <p className="mt-6 font-mono text-xs uppercase tracking-[0.3em] text-imperium sm:text-sm">
             Learn. Create. Practise. Become.
@@ -550,7 +589,8 @@ function CreativeAcademyPage() {
           </span>
         </div>
         <p className="mt-4 text-center text-xs text-muted-foreground">
-          All applications are subject to review and selection. Applying does not guarantee admission.
+          All applications are subject to review and selection. Applying does not guarantee
+          admission.
         </p>
       </section>
 

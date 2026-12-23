@@ -21,7 +21,14 @@ type Field =
       placeholder?: string;
       hint?: string;
     }
-  | { kind: "area"; name: string; label: string; required?: boolean; placeholder?: string; hint?: string }
+  | {
+      kind: "area";
+      name: string;
+      label: string;
+      required?: boolean;
+      placeholder?: string;
+      hint?: string;
+    }
   | {
       kind: "choice";
       name: string;
@@ -49,17 +56,51 @@ const APPLICATION: FormSpec = {
   welcome:
     "Applications are open for the 2027 cohort. Fill in the form below and our team will review your application and get back to you with the outcome. Only three (3) participants will be admitted.",
   fields: [
-    { kind: "input", name: "fullName", label: "FULL NAME", required: true, placeholder: "e.g. Abayomi Okafor" },
-    { kind: "input", name: "email", label: "EMAIL ADDRESS", type: "email", required: true, placeholder: "you@example.com" },
-    { kind: "input", name: "phone", label: "PHONE NUMBER / WHATSAPP", type: "tel", required: true, placeholder: "e.g. 0803 000 0000" },
-    { kind: "input", name: "age", label: "AGE", type: "number", required: true, placeholder: "e.g. 22" },
-    { kind: "input", name: "location", label: "LOCATION", required: true, placeholder: "City, State — e.g. Jos, Plateau" },
+    {
+      kind: "input",
+      name: "fullName",
+      label: "FULL NAME",
+      required: true,
+      placeholder: "e.g. Abayomi Okafor",
+    },
+    {
+      kind: "input",
+      name: "email",
+      label: "EMAIL ADDRESS",
+      type: "email",
+      required: true,
+      placeholder: "you@example.com",
+    },
+    {
+      kind: "input",
+      name: "phone",
+      label: "PHONE NUMBER / WHATSAPP",
+      type: "tel",
+      required: true,
+      placeholder: "e.g. 0803 000 0000",
+    },
+    {
+      kind: "input",
+      name: "age",
+      label: "AGE",
+      type: "number",
+      required: true,
+      placeholder: "e.g. 22",
+    },
+    {
+      kind: "input",
+      name: "location",
+      label: "LOCATION",
+      required: true,
+      placeholder: "City, State — e.g. Jos, Plateau",
+    },
     {
       kind: "area",
       name: "education",
       label: "EDUCATIONAL BACKGROUND",
       required: true,
-      placeholder: "e.g. OND in Business Administration, Federal Polytechnic — or secondary school only",
+      placeholder:
+        "e.g. OND in Business Administration, Federal Polytechnic — or secondary school only",
     },
     {
       kind: "choice",
@@ -156,7 +197,11 @@ export function AcademyApplicationForm() {
 
       if (field.kind === "choice") {
         if (field.required && !value) errs[field.name] = "Please choose an option.";
-        else if (field.allowOther && value === "Other" && !(answers[`${field.name}_other`] ?? "").trim())
+        else if (
+          field.allowOther &&
+          value === "Other" &&
+          !(answers[`${field.name}_other`] ?? "").trim()
+        )
           errs[field.name] = "Please tell us what “Other” means.";
         continue;
       }
@@ -169,14 +214,23 @@ export function AcademyApplicationForm() {
         errs[field.name] = "This field is required.";
         continue;
       }
-      if (field.kind === "input" && field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      if (
+        field.kind === "input" &&
+        field.type === "email" &&
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+      ) {
         errs[field.name] = "Please enter a valid email address.";
       }
       if (field.kind === "input" && field.type === "number") {
         const n = Number(value);
-        if (!Number.isInteger(n) || n < 1 || n > 120) errs[field.name] = "Please enter a valid age.";
+        if (!Number.isInteger(n) || n < 1 || n > 120)
+          errs[field.name] = "Please enter a valid age.";
       }
-      if (field.kind === "input" && field.type === "tel" && value.replace(/[^0-9]/g, "").length < 6) {
+      if (
+        field.kind === "input" &&
+        field.type === "tel" &&
+        value.replace(/[^0-9]/g, "").length < 6
+      ) {
         errs[field.name] = "Please enter a valid phone number.";
       }
     }
@@ -246,7 +300,9 @@ export function AcademyApplicationForm() {
 
       setReference(`CI-ACA-${applicationId.replace(/-/g, "").slice(0, 8).toUpperCase()}`);
     } catch (err) {
-      setServerError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      setServerError(
+        err instanceof Error ? err.message : "Something went wrong. Please try again.",
+      );
     } finally {
       setBusy(false);
     }
@@ -259,15 +315,18 @@ export function AcademyApplicationForm() {
         <CheckCircle2 className="mx-auto h-14 w-14 text-imperium" />
         <h3 className="mt-4 font-display text-3xl md:text-4xl">APPLICATION RECEIVED.</h3>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
-          Thank you — your application for the 2027 cohort is with our team. Every application is reviewed
-          before admission offers are made, and we will contact you on your phone or email with the outcome.
+          Thank you — your application for the 2027 cohort is with our team. Every application is
+          reviewed before admission offers are made, and we will contact you on your phone or email
+          with the outcome.
         </p>
         <p className="mt-4 text-xs text-muted-foreground">
           Your reference: <span className="font-mono text-foreground">{reference}</span>
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <a
-            href={wa(`Hi C Imperium, I just applied to the Creative Academy 2027 cohort. Reference: ${reference}`)}
+            href={wa(
+              `Hi C Imperium, I just applied to the Creative Academy 2027 cohort. Reference: ${reference}`,
+            )}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-cta inline-flex h-12 items-center px-8"
@@ -276,7 +335,8 @@ export function AcademyApplicationForm() {
           </a>
         </div>
         <p className="mt-6 text-xs text-muted-foreground">
-          All applications are subject to review and selection. Applying does not guarantee admission.
+          All applications are subject to review and selection. Applying does not guarantee
+          admission.
         </p>
       </div>
     );
@@ -285,7 +345,9 @@ export function AcademyApplicationForm() {
   /* ---- Form ---- */
   return (
     <div className="rounded-lg border border-imperium/40 bg-card p-6 md:p-8">
-      <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-imperium">{APPLICATION.eyebrow}</span>
+      <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-imperium">
+        {APPLICATION.eyebrow}
+      </span>
       <h3 className="mt-2 font-display text-2xl md:text-3xl">{APPLICATION.title}</h3>
       <div className="mt-2 h-px w-20 bg-imperium" />
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{APPLICATION.welcome}</p>
@@ -326,7 +388,8 @@ export function AcademyApplicationForm() {
           )}
         </button>
         <p className="text-center text-xs leading-relaxed text-muted-foreground">
-          All applications are subject to review and selection. Applying does not guarantee admission.
+          All applications are subject to review and selection. Applying does not guarantee
+          admission.
         </p>
       </form>
     </div>
@@ -358,7 +421,9 @@ function FieldView({
       {field.label}
       {required && <span className="text-imperium"> *</span>}
       {"hint" in field && field.hint ? (
-        <span className="ml-2 normal-case tracking-normal text-muted-foreground/70">{field.hint}</span>
+        <span className="ml-2 normal-case tracking-normal text-muted-foreground/70">
+          {field.hint}
+        </span>
       ) : null}
     </span>
   );
@@ -378,7 +443,13 @@ function FieldView({
           min={field.type === "number" ? 1 : undefined}
           max={field.type === "number" ? 120 : undefined}
           autoComplete={
-            field.type === "email" ? "email" : field.type === "tel" ? "tel" : field.name === "fullName" ? "name" : "on"
+            field.type === "email"
+              ? "email"
+              : field.type === "tel"
+                ? "tel"
+                : field.name === "fullName"
+                  ? "name"
+                  : "on"
           }
           className={box}
         />
@@ -415,7 +486,9 @@ function FieldView({
             <label
               key={opt}
               className={`flex cursor-pointer items-start gap-3 border px-4 py-3 transition-colors ${
-                checked ? "border-imperium bg-imperium/10" : "border-border/60 hover:border-imperium/50"
+                checked
+                  ? "border-imperium bg-imperium/10"
+                  : "border-border/60 hover:border-imperium/50"
               }`}
             >
               <input

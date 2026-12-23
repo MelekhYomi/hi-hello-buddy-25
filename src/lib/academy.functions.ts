@@ -60,9 +60,9 @@ All applications are subject to review and selection.`;
     // Designated studio inbox: quote_notifications.emails, else contact_email, else the public address.
     const notifySettings = await getSetting<{ emails?: string[] }>("quote_notifications");
     const contactEmail = await getSetting<string>("contact_email");
-    const targets = (notifySettings?.emails?.length ? notifySettings.emails : [contactEmail ?? ""]).filter(
-      Boolean,
-    );
+    const targets = (
+      notifySettings?.emails?.length ? notifySettings.emails : [contactEmail ?? ""]
+    ).filter(Boolean);
     const studioTargets = targets.length ? targets : ["info@cimperiumbrand.com"];
 
     const results: { to: string; ok: boolean }[] = [];
