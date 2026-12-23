@@ -20,6 +20,9 @@ const SECTIONS = [
   { id: "blog", label: "Blog" },
 ];
 
+// Standalone pages reachable from the top menu (not homepage anchors).
+const PAGES = [{ to: "/creative-academy", label: "Creative Academy" }];
+
 export function SiteHeader() {
   const { user, signOut, isAdmin } = useAuth();
   const { count, setOpen } = useCart();
@@ -70,6 +73,11 @@ export function SiteHeader() {
             <a key={s.id} href={`#${s.id}`} onClick={goToSection(s.id)} className="story-link text-muted-foreground hover:text-foreground transition-colors">
               {s.label}
             </a>
+          ))}
+          {PAGES.map((p) => (
+            <Link key={p.to} to={p.to} className="nav-sweep rounded-sm px-3 py-1.5 text-foreground">
+              {p.label}
+            </Link>
           ))}
           {navPromos.map((p) => (
             <a
@@ -146,6 +154,16 @@ export function SiteHeader() {
               >
                 {s.label}
               </a>
+            ))}
+            {PAGES.map((p) => (
+              <Link
+                key={p.to}
+                to={p.to}
+                onClick={() => setMenuOpen(false)}
+                className="nav-sweep my-1 flex items-center rounded-sm px-3 py-2.5 text-foreground"
+              >
+                {p.label}
+              </Link>
             ))}
             {navPromos.map((p) => (
               <a

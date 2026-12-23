@@ -59,13 +59,14 @@ const tanstackStartOptions = {
           // checkout, quote/invoice/receipt links) redirect around and, when crawled, loop forever.
           filter: ({ path }: { path: string }) =>
             !/[?#]/.test(path) &&
-            (path === "/" || path === "/login" || /^\/(shop|blog|work|services|promo|idea2brand|order)(\/[^/]+)?$/.test(path)),
+            (path === "/" || path === "/login" || /^\/(shop|blog|work|services|promo|idea2brand|order|creative-academy)(\/[^/]+)?$/.test(path)),
         },
         pages: [
           { path: "/" },
           { path: "/shop" },
           { path: "/blog" },
           { path: "/idea2brand" },
+          { path: "/creative-academy" },
           { path: "/order/brand-identity" },
           { path: "/order/print-packaging" },
         ],

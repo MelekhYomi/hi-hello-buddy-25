@@ -53,6 +53,7 @@ const entries = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/shop", changefreq: "daily", priority: "0.9" },
   { path: "/blog", changefreq: "weekly", priority: "0.8" },
+  { path: "/creative-academy", changefreq: "monthly", priority: "0.8" },
   ...promos.map((p) => ({ path: promoPath(p.slug), lastmod: day(p.updated_at), changefreq: "monthly", priority: "0.7" })),
   ...services.map((s) => ({ path: `/services/${s.slug}`, lastmod: day(s.updated_at), changefreq: "monthly", priority: "0.8" })),
   ...cases.map((c) => ({ path: `/work/${c.slug}`, lastmod: day(c.updated_at), changefreq: "monthly", priority: "0.7" })),

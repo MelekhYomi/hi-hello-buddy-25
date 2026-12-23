@@ -1,4 +1,5 @@
 // Everything that used to run on the Node server, bundled as one Supabase Edge Function ("api").
+import "@/lib/academy.functions";
 import "@/lib/admin.functions";
 import "@/lib/ai.functions";
 import "@/lib/billing.functions";

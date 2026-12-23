@@ -14,6 +14,60 @@ export type Database = {
   }
   public: {
     Tables: {
+      academy_applications: {
+        Row: {
+          age: number | null
+          available_12_months: boolean
+          created_at: string
+          education: string | null
+          email: string
+          experience: string | null
+          full_name: string
+          has_laptop: boolean
+          heard_about: string | null
+          id: string
+          laptop_specs: string | null
+          location: string
+          motivation: string
+          phone: string
+          status: string
+        }
+        Insert: {
+          age?: number | null
+          available_12_months?: boolean
+          created_at?: string
+          education?: string | null
+          email: string
+          experience?: string | null
+          full_name: string
+          has_laptop?: boolean
+          heard_about?: string | null
+          id?: string
+          laptop_specs?: string | null
+          location: string
+          motivation: string
+          phone: string
+          status?: string
+        }
+        Update: {
+          age?: number | null
+          available_12_months?: boolean
+          created_at?: string
+          education?: string | null
+          email?: string
+          experience?: string | null
+          full_name?: string
+          has_laptop?: boolean
+          heard_about?: string | null
+          id?: string
+          laptop_specs?: string | null
+          location?: string
+          motivation?: string
+          phone?: string
+          status?: string
+        }
+        Relationships: []
+      }
       advisor_sessions: {
         Row: {
           advice: Json

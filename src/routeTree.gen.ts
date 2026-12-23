@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as BookingSuccessRouteImport } from './routes/booking-success'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CheckoutPayRouteImport } from './routes/checkout-pay'
+import { Route as CreativeAcademyRouteImport } from './routes/creative-academy'
 import { Route as Idea2brandRouteImport } from './routes/idea2brand'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as OrderSuccessRouteImport } from './routes/order-success'
@@ -68,6 +69,11 @@ const CheckoutRoute = CheckoutRouteImport.update({
 const CheckoutPayRoute = CheckoutPayRouteImport.update({
   id: '/checkout-pay',
   path: '/checkout-pay',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreativeAcademyRoute = CreativeAcademyRouteImport.update({
+  id: '/creative-academy',
+  path: '/creative-academy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Idea2brandRoute = Idea2brandRouteImport.update({
@@ -236,6 +242,7 @@ export interface FileRoutesByFullPath {
   '/booking-success': typeof BookingSuccessRoute
   '/checkout': typeof CheckoutRoute
   '/checkout-pay': typeof CheckoutPayRoute
+  '/creative-academy': typeof CreativeAcademyRoute
   '/idea2brand': typeof Idea2brandRoute
   '/login': typeof LoginRoute
   '/order-success': typeof OrderSuccessRoute
@@ -272,6 +279,7 @@ export interface FileRoutesByTo {
   '/booking-success': typeof BookingSuccessRoute
   '/checkout': typeof CheckoutRoute
   '/checkout-pay': typeof CheckoutPayRoute
+  '/creative-academy': typeof CreativeAcademyRoute
   '/idea2brand': typeof Idea2brandRoute
   '/login': typeof LoginRoute
   '/order-success': typeof OrderSuccessRoute
@@ -309,6 +317,7 @@ export interface FileRoutesById {
   '/booking-success': typeof BookingSuccessRoute
   '/checkout': typeof CheckoutRoute
   '/checkout-pay': typeof CheckoutPayRoute
+  '/creative-academy': typeof CreativeAcademyRoute
   '/idea2brand': typeof Idea2brandRoute
   '/login': typeof LoginRoute
   '/order-success': typeof OrderSuccessRoute
@@ -348,6 +357,7 @@ export interface FileRouteTypes {
     | '/booking-success'
     | '/checkout'
     | '/checkout-pay'
+    | '/creative-academy'
     | '/idea2brand'
     | '/login'
     | '/order-success'
@@ -384,6 +394,7 @@ export interface FileRouteTypes {
     | '/booking-success'
     | '/checkout'
     | '/checkout-pay'
+    | '/creative-academy'
     | '/idea2brand'
     | '/login'
     | '/order-success'
@@ -420,6 +431,7 @@ export interface FileRouteTypes {
     | '/booking-success'
     | '/checkout'
     | '/checkout-pay'
+    | '/creative-academy'
     | '/idea2brand'
     | '/login'
     | '/order-success'
@@ -459,6 +471,7 @@ export interface RootRouteChildren {
   BookingSuccessRoute: typeof BookingSuccessRoute
   CheckoutRoute: typeof CheckoutRoute
   CheckoutPayRoute: typeof CheckoutPayRoute
+  CreativeAcademyRoute: typeof CreativeAcademyRoute
   Idea2brandRoute: typeof Idea2brandRoute
   LoginRoute: typeof LoginRoute
   OrderSuccessRoute: typeof OrderSuccessRoute
@@ -519,6 +532,13 @@ declare module '@tanstack/react-router' {
       path: '/checkout-pay'
       fullPath: '/checkout-pay'
       preLoaderRoute: typeof CheckoutPayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/creative-academy': {
+      id: '/creative-academy'
+      path: '/creative-academy'
+      fullPath: '/creative-academy'
+      preLoaderRoute: typeof CreativeAcademyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/idea2brand': {
@@ -791,6 +811,7 @@ const rootRouteChildren: RootRouteChildren = {
   BookingSuccessRoute: BookingSuccessRoute,
   CheckoutRoute: CheckoutRoute,
   CheckoutPayRoute: CheckoutPayRoute,
+  CreativeAcademyRoute: CreativeAcademyRoute,
   Idea2brandRoute: Idea2brandRoute,
   LoginRoute: LoginRoute,
   OrderSuccessRoute: OrderSuccessRoute,
