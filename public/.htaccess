@@ -4,8 +4,14 @@
 # Hostinger puts a "Default page" (default.php) in new sites: our index.html must win over it.
 DirectoryIndex index.html index.htm
 
+# Do not add "/" to folder addresses (needs the RewriteOptions line below so rules still run for them).
+<IfModule mod_dir.c>
+  DirectorySlash Off
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteOptions AllowNoSlash
 
   # One canonical address: https://www.cimperiumbrand.com (HTTPS + www). Only for our own domain, so the
   # temporary Hostinger test address does not bounce to the live site while testing.
@@ -17,6 +23,13 @@ DirectoryIndex index.html index.htm
   # Idea to Brand has its own short address. Keep the old promotion URL working (301, so
   # search engines and old links keep their weight) before any file check can answer it.
   RewriteRule ^promo/idea-to-brand-2027/?$ /idea2brand [R=301,L]
+
+  # Prerendered pages live in folders (shop/index.html) but their real address has no trailing slash
+  # (/shop: see the canonical tags and sitemap). Serve them there directly instead of redirecting to
+  # /shop/. No redirect the other way: browsers that cached the old one would loop.
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.*[^/])$ /$1/index.html [L]
 
   # Real files are served as they are. Directories too, but only when they hold
   # their own index.html — a bare directory (e.g. /services, which has no index
