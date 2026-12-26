@@ -3,14 +3,16 @@
 // Supabase project after the migrations have run.
 //
 //   node scripts/export-content.mjs            -> supabase/export/content.sql
+//   node scripts/export-content.mjs production -> reads .env.production instead
 //
 // It only reads what the public website is already allowed to read (the publishable key),
 // so it needs no secrets. Private data (orders, bookings, quotes, invoices, payments,
 // customers) is NOT included: export that from Admin -> Exports.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
+const source = process.argv[2] ?? ".env";
 const env = Object.fromEntries(
-  readFileSync(new URL("../.env", import.meta.url), "utf8")
+  readFileSync(new URL(`../${source}`, import.meta.url), "utf8")
     .split(/\r?\n/)
     .map((l) => l.match(/^([A-Z_]+)="?(.*?)"?$/))
     .filter(Boolean)
@@ -30,15 +32,17 @@ const TABLES = [
   "blog_posts",
   "testimonials",
   "studio_images",
+  "promotions",
 ];
 
 // Columns stored as jsonb / text[] (the REST API returns both as JSON, so name them here).
-const JSONB = { site_settings: ["value"], case_studies: ["jobs"] };
+const JSONB = { site_settings: ["value"], case_studies: ["jobs"], promotions: ["page"] };
 const TEXT_ARRAY = {
   services: ["features"],
   products: ["images"],
   case_studies: ["gallery_images", "services_delivered", "items_delivered"],
   blog_posts: ["tags"],
+  promotions: ["benefits"],
 };
 
 const q = (s) => `'${String(s).replace(/'/g, "''")}'`;
